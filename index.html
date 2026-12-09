@@ -947,140 +947,91 @@
         </section>
 
         <!-- =================================================================
-             VISTA 4: INSTALACIONES (Galería Filtrable + Lightbox)
-        ================================================================== -->
-        <section id="view-instalaciones" class="page-view">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-14 space-y-10">
-                
-                <!-- Header -->
-                <div class="text-center max-w-3xl mx-auto space-y-3">
-                    <span class="inline-block bg-brand-blueLight text-brand-blue font-display font-bold px-4 py-1.5 rounded-full text-sm border border-brand-blue/30">
-                        Espacios Pensados para Ellos
-                    </span>
-                    <h1 class="font-display text-3xl sm:text-5xl font-bold text-gray-800">
-                        Nuestras Instalaciones en Rancagua
-                    </h1>
-                    <p class="text-gray-600 text-base sm:text-lg">
-                        Ambientes luminosos, climatizados, con mobiliario ergonómico redondeado y zonas diferenciadas para el juego activo y el descanso profundo.
-                    </p>
+     VISTA 4: INSTALACIONES (Galería Filtrable + Lightbox)
+================================================================== -->
+<section id="view-instalaciones" class="page-view">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-14 space-y-10">
+
+        <!-- Header -->
+        <div class="text-center max-w-3xl mx-auto space-y-3">
+            <span class="inline-block bg-brand-blueLight text-brand-blue font-display font-bold px-4 py-1.5 rounded-full text-sm border border-brand-blue/30">
+                Etapa Inicial • Pasitos de Isa
+            </span>
+            <h1 class="font-display text-3xl sm:text-5xl font-bold text-gray-800">
+                Nuestras Instalaciones en Rancagua
+            </h1>
+            <p class="text-gray-600 text-base sm:text-lg">
+                Comenzamos con una sala principal segura y acogedora guiada por nuestra Educadora de Párvulos y Técnico en Párvulos, apoyo de alimentación sana y proyección de crecimiento futuro.
+            </p>
+        </div>
+
+        <!-- Filtros por Espacio -->
+        <div class="flex flex-wrap items-center justify-center gap-2.5" id="gallery-filters">
+            <button type="button" onclick="filterGallery('todos', this)" class="filter-btn active px-5 py-2.5 rounded-full font-display font-semibold text-sm bg-brand-purple text-white shadow-sm transition-all">
+                Todos los Espacios
+            </button>
+            <button type="button" onclick="filterGallery('sala-principal', this)" class="filter-btn px-5 py-2.5 rounded-full font-display font-semibold text-sm bg-gray-100 hover:bg-purple-50 text-gray-700 transition-all">
+                Sala Principal
+            </button>
+            <button type="button" onclick="filterGallery('alimentacion', this)" class="filter-btn px-5 py-2.5 rounded-full font-display font-semibold text-sm bg-gray-100 hover:bg-purple-50 text-gray-700 transition-all">
+                Alimentación Sana
+            </button>
+            <button type="button" onclick="filterGallery('proximamente', this)" class="filter-btn px-5 py-2.5 rounded-full font-display font-semibold text-sm bg-gray-100 hover:bg-purple-50 text-gray-700 transition-all">
+                Próximamente
+            </button>
+        </div>
+
+        <!-- Grid Fotográfico de Instalaciones -->
+        <div id="gallery-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+
+            <!-- Tarjeta 1: Sala Principal -->
+            <div data-category="sala-principal" onclick="openLightbox(this)" class="gallery-item card-playful cursor-pointer bg-white rounded-3xl overflow-hidden border border-gray-100 group">
+                <div class="relative aspect-[4/3] overflow-hidden bg-purple-50">
+                    <img src="https://images.unsplash.com/photo-1587654780291-39c9404d746b?auto=format&fit=crop&w=800&q=80"
+                         onerror="this.src='https://placehold.co/800x600/7C5DFA/FFFFFF?text=Sala+Principal+Pasitos+de+Isa'"
+                         alt="Sala principal de actividades y cuidado infantil" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                    <span class="absolute top-3 left-3 bg-brand-purple text-white text-xs font-bold px-3 py-1 rounded-full shadow">Sala Principal</span>
+                    <span class="absolute bottom-3 right-3 w-9 h-9 rounded-full bg-white/90 text-gray-800 flex items-center justify-center shadow"><i class="fa-solid fa-expand"></i></span>
                 </div>
-
-                <!-- Filtros por Espacio -->
-                <div class="flex flex-wrap items-center justify-center gap-2.5" id="gallery-filters">
-                    <button onclick="filterGallery('todos', this)" class="filter-btn active px-5 py-2.5 rounded-full font-display font-semibold text-sm bg-brand-purple text-white shadow-sm transition-all">
-                        Todos los Espacios
-                    </button>
-                    <button onclick="filterGallery('estimulacion', this)" class="filter-btn px-5 py-2.5 rounded-full font-display font-semibold text-sm bg-gray-100 hover:bg-purple-50 text-gray-700 transition-all">
-                        Salas de Estimulación
-                    </button>
-                    <button onclick="filterGallery('descanso', this)" class="filter-btn px-5 py-2.5 rounded-full font-display font-semibold text-sm bg-gray-100 hover:bg-purple-50 text-gray-700 transition-all">
-                        Zona de Descanso Nocturno
-                    </button>
-                    <button onclick="filterGallery('patio', this)" class="filter-btn px-5 py-2.5 rounded-full font-display font-semibold text-sm bg-gray-100 hover:bg-purple-50 text-gray-700 transition-all">
-                        Patio de Juegos Seguro
-                    </button>
-                    <button onclick="filterGallery('comedor', this)" class="filter-btn px-5 py-2.5 rounded-full font-display font-semibold text-sm bg-gray-100 hover:bg-purple-50 text-gray-700 transition-all">
-                        Comedor y Lactario
-                    </button>
-                </div>
-
-                <!-- Grid Fotográfico de Instalaciones -->
-                <div id="gallery-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
-                    
-                    <!-- Foto 1: Salas de Estimulación -->
-                    <div data-category="estimulacion" onclick="openLightbox(this)" class="gallery-item card-playful cursor-pointer bg-white rounded-3xl overflow-hidden border border-gray-100 group">
-                        <div class="relative aspect-[4/3] overflow-hidden bg-purple-50">
-                            <img src="https://images.unsplash.com/photo-1587654780291-39c9404d746b?auto=format&fit=crop&w=800&q=80" 
-                                 onerror="this.src='https://placehold.co/800x600/7C5DFA/FFFFFF?text=Sala+Estimulacion+Sensorial'"
-                                 alt="Sala de Estimulación Sensorial" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-                            <span class="absolute top-3 left-3 bg-brand-purple text-white text-xs font-bold px-3 py-1 rounded-full shadow">Salas de Estimulación</span>
-                            <span class="absolute bottom-3 right-3 w-9 h-9 rounded-full bg-white/90 text-gray-800 flex items-center justify-center shadow"><i class="fa-solid fa-expand"></i></span>
-                        </div>
-                        <div class="p-5 space-y-1.5">
-                            <h3 class="font-display text-xl font-bold text-gray-800">Sala Arcoíris de Juego y Arte</h3>
-                            <p class="text-sm text-gray-600">Material didáctico certificado no tóxico, pisos de goma EVA de alta densidad y luz natural controlada.</p>
-                        </div>
-                    </div>
-
-                    <!-- Foto 2: Zona de Descanso Nocturno -->
-                    <div data-category="descanso" onclick="openLightbox(this)" class="gallery-item card-playful cursor-pointer bg-white rounded-3xl overflow-hidden border border-gray-100 group">
-                        <div class="relative aspect-[4/3] overflow-hidden bg-indigo-50">
-                            <img src="https://images.unsplash.com/photo-1519689680058-324335c77eba?auto=format&fit=crop&w=800&q=80" 
-                                 onerror="this.src='https://placehold.co/800x600/3C3559/FFFFFF?text=Dormitorio+Nocturno'"
-                                 alt="Dormitorio Nocturno Climatizado" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-                            <span class="absolute top-3 left-3 bg-indigo-700 text-white text-xs font-bold px-3 py-1 rounded-full shadow">Zona de Descanso Nocturno</span>
-                            <span class="absolute bottom-3 right-3 w-9 h-9 rounded-full bg-white/90 text-gray-800 flex items-center justify-center shadow"><i class="fa-solid fa-expand"></i></span>
-                        </div>
-                        <div class="p-5 space-y-1.5">
-                            <h3 class="font-display text-xl font-bold text-gray-800">Dormitorio Estrellitas 24/7</h3>
-                            <p class="text-sm text-gray-600">Cunas y camas individuales separadas por edad, climatización silenciosa, luz tenue y supervisión constante.</p>
-                        </div>
-                    </div>
-
-                    <!-- Foto 3: Patio de Juegos Seguro -->
-                    <div data-category="patio" onclick="openLightbox(this)" class="gallery-item card-playful cursor-pointer bg-white rounded-3xl overflow-hidden border border-gray-100 group">
-                        <div class="relative aspect-[4/3] overflow-hidden bg-green-50">
-                            <img src="https://images.unsplash.com/photo-1566004100631-35d015d6a491?auto=format&fit=crop&w=800&q=80" 
-                                 onerror="this.src='https://placehold.co/800x600/6BBF3B/FFFFFF?text=Patio+de+Juegos'"
-                                 alt="Patio Exterior de Psicomotricidad" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-                            <span class="absolute top-3 left-3 bg-brand-green text-white text-xs font-bold px-3 py-1 rounded-full shadow">Patio de Juegos Seguro</span>
-                            <span class="absolute bottom-3 right-3 w-9 h-9 rounded-full bg-white/90 text-gray-800 flex items-center justify-center shadow"><i class="fa-solid fa-expand"></i></span>
-                        </div>
-                        <div class="p-5 space-y-1.5">
-                            <h3 class="font-display text-xl font-bold text-gray-800">Patio Verde de Psicomotricidad</h3>
-                            <p class="text-sm text-gray-600">Superficie blanda anti-caídas, juegos modulares seguros y zonas sombreadas para disfrutar al aire libre.</p>
-                        </div>
-                    </div>
-
-                    <!-- Foto 4: Comedor y Lactario -->
-                    <div data-category="comedor" onclick="openLightbox(this)" class="gallery-item card-playful cursor-pointer bg-white rounded-3xl overflow-hidden border border-gray-100 group">
-                        <div class="relative aspect-[4/3] overflow-hidden bg-orange-50">
-                            <img src="https://images.unsplash.com/photo-1544776193-352d25ca82cd?auto=format&fit=crop&w=800&q=80" 
-                                 onerror="this.src='https://placehold.co/800x600/F47A20/FFFFFF?text=Comedor+y+Lactario'"
-                                 alt="Comedor Infantil y Sala de Lactancia" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-                            <span class="absolute top-3 left-3 bg-brand-orange text-white text-xs font-bold px-3 py-1 rounded-full shadow">Comedor y Lactario</span>
-                            <span class="absolute bottom-3 right-3 w-9 h-9 rounded-full bg-white/90 text-gray-800 flex items-center justify-center shadow"><i class="fa-solid fa-expand"></i></span>
-                        </div>
-                        <div class="p-5 space-y-1.5">
-                            <h3 class="font-display text-xl font-bold text-gray-800">Comedor Nutritivo y Lactario</h3>
-                            <p class="text-sm text-gray-600">Sillas ergonómicas adaptadas, esterilización certificada de mamaderas y espacio cómodo para lactancia materna.</p>
-                        </div>
-                    </div>
-
-                    <!-- Foto 5: Salas de Estimulación 2 -->
-                    <div data-category="estimulacion" onclick="openLightbox(this)" class="gallery-item card-playful cursor-pointer bg-white rounded-3xl overflow-hidden border border-gray-100 group">
-                        <div class="relative aspect-[4/3] overflow-hidden bg-blue-50">
-                            <img src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=800&q=80" 
-                                 onerror="this.src='https://placehold.co/800x600/3B9AE1/FFFFFF?text=Rincon+de+Lectura'"
-                                 alt="Rincón de Lectura y Cuentacuentos" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-                            <span class="absolute top-3 left-3 bg-brand-purple text-white text-xs font-bold px-3 py-1 rounded-full shadow">Salas de Estimulación</span>
-                            <span class="absolute bottom-3 right-3 w-9 h-9 rounded-full bg-white/90 text-gray-800 flex items-center justify-center shadow"><i class="fa-solid fa-expand"></i></span>
-                        </div>
-                        <div class="p-5 space-y-1.5">
-                            <h3 class="font-display text-xl font-bold text-gray-800">Rincón de Cuentos y Música</h3>
-                            <p class="text-sm text-gray-600">Biblioteca infantil a su altura, cojines hipoalergénicos e instrumentos musicales para estimular el lenguaje.</p>
-                        </div>
-                    </div>
-
-                    <!-- Foto 6: Zona de Descanso 2 -->
-                    <div data-category="descanso" onclick="openLightbox(this)" class="gallery-item card-playful cursor-pointer bg-white rounded-3xl overflow-hidden border border-gray-100 group">
-                        <div class="relative aspect-[4/3] overflow-hidden bg-pink-50">
-                            <img src="https://images.unsplash.com/photo-1516627145497-ae6968895b74?auto=format&fit=crop&w=800&q=80" 
-                                 onerror="this.src='https://placehold.co/800x600/F0527F/FFFFFF?text=Sala+Cuna+Apego'"
-                                 alt="Sala de Apego y Siesta Sala Cuna" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-                            <span class="absolute top-3 left-3 bg-indigo-700 text-white text-xs font-bold px-3 py-1 rounded-full shadow">Zona de Descanso Nocturno</span>
-                            <span class="absolute bottom-3 right-3 w-9 h-9 rounded-full bg-white/90 text-gray-800 flex items-center justify-center shadow"><i class="fa-solid fa-expand"></i></span>
-                        </div>
-                        <div class="p-5 space-y-1.5">
-                            <h3 class="font-display text-xl font-bold text-gray-800">Sala de Apego Sala Cuna</h3>
-                            <p class="text-sm text-gray-600">Acústica aislada del área de juegos para asegurar siestas reparadoras en cualquier bloque horario del día o la noche.</p>
-                        </div>
-                    </div>
-
+                <div class="p-5 space-y-1.5">
+                    <h3 class="font-display text-xl font-bold text-gray-800">Sala Principal de Aprendizaje y Cuidado</h3>
+                    <p class="text-sm text-gray-600">Espacio central donde los niños y niñas participan en actividades, juego y descanso bajo la guía de nuestra Educadora de Párvulos y Técnico en Párvulos.</p>
                 </div>
             </div>
-        </section>
 
+            <!-- Tarjeta 2: Alimentación Sana -->
+            <div data-category="alimentacion" onclick="openLightbox(this)" class="gallery-item card-playful cursor-pointer bg-white rounded-3xl overflow-hidden border border-gray-100 group">
+                <div class="relative aspect-[4/3] overflow-hidden bg-orange-50">
+                    <img src="https://images.unsplash.com/photo-1544776193-352d25ca82cd?auto=format&fit=crop&w=800&q=80"
+                         onerror="this.src='https://placehold.co/800x600/F47A20/FFFFFF?text=Alimentacion+Sana'"
+                         alt="Apoyo de alimentación sana en la guardería" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                    <span class="absolute top-3 left-3 bg-brand-orange text-white text-xs font-bold px-3 py-1 rounded-full shadow">Alimentación Sana</span>
+                    <span class="absolute bottom-3 right-3 w-9 h-9 rounded-full bg-white/90 text-gray-800 flex items-center justify-center shadow"><i class="fa-solid fa-expand"></i></span>
+                </div>
+                <div class="p-5 space-y-1.5">
+                    <h3 class="font-display text-xl font-bold text-gray-800">Apoyo de Alimentación Sana</h3>
+                    <p class="text-sm text-gray-600">Acompañamiento y apoyo a la alimentación sana de cada niño y niña durante su jornada, coordinado con las familias y sin depender de un comedor independiente.</p>
+                </div>
+            </div>
+
+            <!-- Tarjeta 3: Próximamente Ampliación de Instalaciones -->
+            <div data-category="proximamente" onclick="openLightbox(this)" class="gallery-item card-playful cursor-pointer bg-white rounded-3xl overflow-hidden border-2 border-dashed border-brand-blue/50 group">
+                <div class="relative aspect-[4/3] overflow-hidden bg-blue-50">
+                    <img src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=800&q=80"
+                         onerror="this.src='https://placehold.co/800x600/3B9AE1/FFFFFF?text=Proximamente+Ampliacion'"
+                         alt="Próximamente ampliación de instalaciones" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                    <span class="absolute top-3 left-3 bg-brand-blue text-white text-xs font-bold px-3 py-1 rounded-full shadow">Próximamente</span>
+                    <span class="absolute bottom-3 right-3 w-9 h-9 rounded-full bg-white/90 text-gray-800 flex items-center justify-center shadow"><i class="fa-solid fa-expand"></i></span>
+                </div>
+                <div class="p-5 space-y-1.5">
+                    <h3 class="font-display text-xl font-bold text-gray-800">Próximamente: Ampliación de Instalaciones</h3>
+                    <p class="text-sm text-gray-600">Proyección de crecimiento de nuestros espacios físicos a futuro para ampliar la capacidad de atención y sumar nuevos ambientes según la demanda.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
         <!-- =================================================================
              VISTA 5: CONVENIOS (Alianzas Público-Privadas en O'Higgins)
         ================================================================== -->
